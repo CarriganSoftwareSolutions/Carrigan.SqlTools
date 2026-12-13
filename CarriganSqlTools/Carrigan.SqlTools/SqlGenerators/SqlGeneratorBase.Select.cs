@@ -143,7 +143,9 @@ public abstract partial class SqlGeneratorBase<T>
         PagingBase? paging
     )
     {
-        if (paging is not null)
+        SelectTags? useTheseSelectTags = (selects is null && HasAliasedColumns(SupportedTypes)) ? GetAllSelectTags() : selects;
+
+        if (paging is not null )
         {
             // add the key to orderby when using an offset next, this is to overcome a limitation in SQL Server
             // that has unexpected behavior if the order by values are not unique
@@ -156,7 +158,7 @@ public abstract partial class SqlGeneratorBase<T>
             ];
             orderBy = orderBy.Concat(orderByKeyItems);
         }
-        return SelectGenerator.GenerateAsFragments(Dialect, distinct, selects, from, joins, where, groupBys, having, orderBy, paging);
+        return SelectGenerator.GenerateAsFragments(Dialect, distinct, useTheseSelectTags, from, joins, where, groupBys, having, orderBy, paging);
     }
 
     /// <summary>
