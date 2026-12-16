@@ -59,7 +59,8 @@ public class SelectTags : ISqlFragment, IEnumerable<SelectTag>
     /// <returns>
     /// <c>true</c> if any select tag contains column expressions; otherwise, <c>false</c>.
     /// </returns>
-    //TODo: now that columns can be references a table alias / coloumn alias, we need to make sure this doesn't break the logic to determine if a a column is valid when looking at aggregatres
+    //TODo: now that columns can be references a table alias / column alias, we need to make
+    //sure this doesn't break the logic to determine if a a column is valid when looking at aggregates
     public bool HasColumns() =>
         _selectTags.Any(select => select.HasColumns());
 
@@ -187,36 +188,53 @@ public class SelectTags : ISqlFragment, IEnumerable<SelectTag>
     public static implicit operator SelectTags(Collection<SelectTag> selectTags) =>
         new(selectTags);
 
+    public SelectTag GetByExpression(SqlExpression sqlExpression) =>
+        GetByExpressions(sqlExpression).Single();
 
-    public SelectTag GetByExpression(IEnumerable<SqlExpression> sqlExpressions) =>
+    public IEnumerable<SelectTag> GetByExpressions(params IEnumerable<SqlExpression> sqlExpressions) =>
         _selectTags
             .Materialize(NullOptionsEnum.ArgumentException)
-            .Where(select => sqlExpressions.Contains(select.SqlExpression))
-            .Single();
+            .Where(select => sqlExpressions.Contains(select.SqlExpression));
 
     [ExternalOnly]
-    public IEnumerable<SelectTag> GetByColumnAlias(IEnumerable<string> columnAliases) =>
-        GetByColumnAlias
+    public SelectTag GetByColumnAlias(string columnAlias) =>
+        GetByColumnAliases(new ColumnAlias(columnAlias)).Single();
+
+    public SelectTag GetByColumnAlias(ColumnAlias columnAliasTag) =>
+        GetByColumnAliases(columnAliasTag).Single();
+
+    [ExternalOnly]
+    public IEnumerable<SelectTag> GetByColumnAliases(params IEnumerable<string> columnAliases) =>
+        GetByColumnAliases
         (
             columnAliases
                 .Materialize(NullOrWhiteSpaceOptionsEnum.ArgumentException)
                 .Select(columnAlias => new ColumnAlias(columnAlias))
         );
-    protected IEnumerable<SelectTag> GetByColumnAlias(IEnumerable<ColumnAlias> columnAliasTags) =>
+
+    public IEnumerable<SelectTag> GetByColumnAliases(params IEnumerable<ColumnAlias> columnAliasTags) =>
         _selectTags
             .Where(select => select.ColumnAlias.IsNotNullOrWhiteSpace())
             .Where(select => columnAliasTags.Contains(select.ColumnAlias));
 
+
     [ExternalOnly]
-    public IEnumerable<SelectTag> GetByResultColumn(IEnumerable<string> resultColumnNames) =>
-        GetByResultColumn
+    public SelectTag GetByResultColumn(string resultColumnName) =>
+        GetByResultColumns(new ResultColumnName(resultColumnName)).Single();
+
+    public SelectTag GetByResultColumn(ResultColumnName resultColumnName) =>
+        GetByResultColumns(resultColumnName).Single();
+
+    [ExternalOnly]
+    public IEnumerable<SelectTag> GetByResultColumns(params IEnumerable<string> resultColumnNames) =>
+        GetByResultColumns
         (
             resultColumnNames
                 .Materialize(NullOrWhiteSpaceOptionsEnum.ArgumentException)
                 .Select(resultColumnName => new ResultColumnName(resultColumnName))
         );
 
-    public IEnumerable<SelectTag> GetByResultColumn(IEnumerable<ResultColumnName> resultColumnName) =>
+    public IEnumerable<SelectTag> GetByResultColumns(params IEnumerable<ResultColumnName> resultColumnName) =>
         _selectTags
             .Where(select => resultColumnName.Contains(select.ResultColumnName));
 }

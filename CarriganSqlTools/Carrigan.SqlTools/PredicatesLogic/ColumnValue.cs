@@ -50,6 +50,7 @@ public class ColumnValue : Predicates
     /// The constant value to compare against the column in the generated SQL.
     /// </param>
     /// <returns>An equality predicate comparing the column to the generated parameter.</returns>
+    //TODO: Give this method a better name.
     protected static Equal CreateValue(Column left, object? parameterValue)
     {
         Parameter right = new(parameterValue, left.ColumnParameterTag);

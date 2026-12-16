@@ -46,12 +46,11 @@ public class Column : SqlExpression
     /// <exception cref="ArgumentNullException">
     /// Thrown when <paramref name="columnInfo"/> is <c>null</c>.
     /// </exception>
+    [Obsolete("Use ColumnTag or SelectTag constructor instead.")]
     protected internal Column(ColumnInfo columnInfo) : base([])
     {
         ArgumentNullException.ThrowIfNull(columnInfo, nameof(columnInfo));
-#pragma warning disable CS0618 // Type or member is obsolete
         ColumnInfo = columnInfo;
-#pragma warning restore CS0618 // Type or member is obsolete
         ColumnTag = columnInfo.ColumnTag;
         ColumnParameterTag = columnInfo.ParameterTag;
     }

@@ -151,7 +151,8 @@ static internal class SelectGenerator
         Predicates? where,
         GroupBys? groupBys,
         Predicates? having,
-        OrderBys? orderBy, PagingBase? paging
+        OrderBys? orderBy,
+        PagingBase? paging
     )
     {
 
@@ -237,7 +238,8 @@ static internal class SelectGenerator
         Predicates? where,
         GroupBys? groupBys,
         Predicates? having,
-        OrderBys? orderBy, PagingBase? paging
+        OrderBys? orderBy, 
+        PagingBase? paging
     ) =>
          new(dialect, CommandType.Text, GenerateAsFragments(dialect, distinct, selects, from, joins, where, groupBys, having, orderBy, paging));
 

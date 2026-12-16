@@ -1,15 +1,10 @@
-﻿using Carrigan.Core.Extensions;
-using Carrigan.SqlTools.Dialects;
-using Carrigan.SqlTools.Exceptions;
-using Carrigan.SqlTools.Expressions;
+﻿using Carrigan.SqlTools.Exceptions;
 using Carrigan.SqlTools.Fragments;
 using Carrigan.SqlTools.GroupByClause;
-using Carrigan.SqlTools.IdentifierTypes;
 using Carrigan.SqlTools.JoinTypes;
 using Carrigan.SqlTools.OrderByClause;
 using Carrigan.SqlTools.Paging;
 using Carrigan.SqlTools.PredicatesLogic;
-using Carrigan.SqlTools.ReflectorCache;
 using Carrigan.SqlTools.Tags;
 using System.Data;
 

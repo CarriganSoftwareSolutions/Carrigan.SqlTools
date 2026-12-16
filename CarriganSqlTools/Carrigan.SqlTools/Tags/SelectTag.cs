@@ -110,11 +110,11 @@ public class SelectTag : IEquatable<SelectTag>, IEqualityOperators<SelectTag, Se
     //Note: This method projects a ColumnTag to reference when selecting from the table that results from the parent SelectTags class.
     //Therefore do not put the sql expression into this select, because in the final render, the select tag from this method references
     //the original select tag (this) object.
-    internal SelectTag SelectThis(TableAlias? tableAlias = null)
+    public ColumnTag ToColumnTag(TableAlias? tableAlias = null)
     {
         if (SqlExpression is Column column)
         {
-            return new(new Column(new ColumnTag(column.ColumnTag, tableAlias, ColumnAlias)));
+            return new (column.ColumnTag, tableAlias, ColumnAlias);
         }
         else if (ColumnAlias is null)
         {
@@ -122,9 +122,21 @@ public class SelectTag : IEquatable<SelectTag>, IEqualityOperators<SelectTag, Se
         }
         else
         {
-            return new(new Column(new ColumnTag(tableAlias, ColumnAlias)));
+            return new (tableAlias, ColumnAlias);
         }
     }
+
+    //Note: This method projects a ColumnTag to reference when selecting from the table that results from the parent SelectTags class.
+    //Therefore do not put the sql expression into this select, because in the final render, the select tag from this method references
+    //the original select tag (this) object.
+    public Column ToColumn(TableAlias? tableAlias = null) =>
+        new (ToColumnTag(tableAlias));
+
+    //Note: This method projects a ColumnTag to reference when selecting from the table that results from the parent SelectTags class.
+    //Therefore do not put the sql expression into this select, because in the final render, the select tag from this method references
+    //the original select tag (this) object.
+    internal SelectTag SelectThis(TableAlias? tableAlias = null) =>
+        new(ToColumn(tableAlias));
 
     /// <summary>
     /// Indicates whether this select item is valid in an aggregate SELECT list for the supplied <c>GROUP BY</c> clause.

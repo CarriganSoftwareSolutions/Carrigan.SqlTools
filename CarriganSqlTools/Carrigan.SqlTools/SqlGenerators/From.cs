@@ -5,10 +5,10 @@ using Carrigan.SqlTools.Tags;
 
 namespace Carrigan.SqlTools.SqlGenerators;
 
-public class From : ISelectable, ISqlFragment
+public class From : ITableExpression
 {
     public readonly ISqlFragment FromFragment;
-    public readonly TableAlias? TableAlias;
+    public TableAlias? TableAlias { get; }
     public readonly TableTag? RootTable;
     public SelectTags SelectTags { get; }
 
