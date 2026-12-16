@@ -1,21 +1,34 @@
-Keep all changes to the a minimum. Avoid unrelated refactoring.
+# General Instructions
 
-Preserve existing public APIs unless explicitly instructed otherwise.
-Preserve existing target frameworks unless instructed otherwise.
+- Keep changes to a minimum. Avoid unrelated refactoring.
+- Do not make changes outside the scope of the requested task.
+- Preserve existing public APIs unless explicitly instructed otherwise.
+- Preserve existing target frameworks unless explicitly instructed otherwise.
+- Do not introduce unnecessary dependencies.
 
-Do not introduce unnecessary dependencies.
+# Coding Standards
 
-Unit tests should test expected behavior, over documenting existing behavior.
-Do not modify tests merely to accommodate incorrect implementation.
-Do not assume existing comments accurately describe intended behavior.
-Do not assume existing comments accurately describe intended behavior.
+- Read and follow all coding standards documented in CodingStandards.md
+  in the repository root before modifying source code.
+- Do not unnecessarily wrap source code lines shorter than 180 characters.
+- Follow established project conventions where no explicit standard exists.
+- Do not assume existing comments accurately describe intended behavior.
 
-Respect all coding standards documented in CodingStandards.md.
+# Unit Testing
 
-Do not wrap lines under 180 characters long.
+- Use xUnit for unit tests.
+- Treat unit tests as specifications of intended behavior rather than
+  documentation of existing implementation behavior.
+- Do not modify tests merely to accommodate incorrect implementation.
+- Do not remove or weaken existing test assertions merely to make tests pass.
+- When intended behavior is unclear, identify the ambiguity rather than
+  assuming the existing implementation is correct.
+- Add appropriate unit tests for new functionality and bug fixes.
 
-Use XUnit for unit tests.
+# Verification and Reporting
 
-
-Clearly disclose any assumptions made.
-Report any build or test failures that could not be resolved.
+- Build affected projects and execute relevant tests whenever possible.
+- Clearly disclose any assumptions made.
+- Report any unresolved build or test failures.
+- Disclose when builds or tests could not be executed.
+- Do not claim successful verification unless it was actually performed.
