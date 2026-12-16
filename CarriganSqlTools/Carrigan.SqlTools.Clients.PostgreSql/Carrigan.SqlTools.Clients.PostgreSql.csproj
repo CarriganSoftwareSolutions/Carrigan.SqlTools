@@ -37,7 +37,7 @@
 
   <ItemGroup>
     <PackageReference Include="Carrigan.Core" Version="0.1.9" />
-    <PackageReference Include="Npgsql" Version="10.0.3" />
+    <PackageReference Include="Npgsql" Version="11.0.0" />
   </ItemGroup>
   
   <ItemGroup>

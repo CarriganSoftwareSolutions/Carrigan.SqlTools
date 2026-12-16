@@ -12,9 +12,9 @@
   <ItemGroup>
     <PackageReference Include="Carrigan.Core" Version="0.1.9" />
     <PackageReference Include="coverlet.MTP" Version="10.1.1" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="8.0.0" />
     <PackageReference Include="Respawn" Version="7.0.0" />
-    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="xunit.v3" Version="4.0.4" />
   </ItemGroup>
 
   <ItemGroup>

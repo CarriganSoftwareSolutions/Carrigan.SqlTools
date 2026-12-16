@@ -44,7 +44,7 @@
 
   <ItemGroup>
     <PackageReference Include="Carrigan.Core.Analyzers" Version="0.1.9" PrivateAssets="all" />
-    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>
