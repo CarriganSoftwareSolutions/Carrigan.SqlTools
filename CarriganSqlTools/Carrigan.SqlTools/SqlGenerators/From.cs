@@ -11,18 +11,21 @@ public class From : ITableExpression
     public TableAlias? TableAlias { get; }
     public readonly TableTag? RootTable;
     public SelectTags SelectTags { get; }
+    public SelectTags SelectReferences { get; }
 
     protected From(TableTag tableTag, SelectTags selectTags, TableAlias? tableAlias = null)
     {
         FromFragment = tableTag;
-        SelectTags = selectTags.ResultReferences(tableAlias);
+        SelectTags = selectTags.QualifyColumns(tableTag, tableAlias);
+        SelectReferences = new(SelectTags.Select(selectTag => selectTag.WithNoAlias()));
         TableAlias = tableAlias;
         RootTable = TableTag.New(tableTag, tableAlias);
     }
     public From(Subquery subquery, TableAlias tableAlias)
     {
         FromFragment = subquery;
-        SelectTags = subquery.SelectTags.ResultReferences(tableAlias);
+        SelectTags = subquery.SelectTags.SelectReferences(tableAlias);
+        SelectReferences = SelectTags;
         TableAlias = tableAlias;
         RootTable = TableTag.New(null, tableAlias);
     }

@@ -1,4 +1,5 @@
 ﻿using Carrigan.SqlTools.Exceptions;
+using Carrigan.SqlTools.Expressions;
 using Carrigan.SqlTools.Fragments;
 using Carrigan.SqlTools.GroupByClause;
 using Carrigan.SqlTools.JoinTypes;
@@ -7,6 +8,7 @@ using Carrigan.SqlTools.Paging;
 using Carrigan.SqlTools.PredicatesLogic;
 using Carrigan.SqlTools.Tags;
 using System.Data;
+using System.Xml.Linq;
 
 namespace Carrigan.SqlTools.SqlGenerators;
 
@@ -138,23 +140,33 @@ public abstract partial class SqlGeneratorBase<T>
         PagingBase? paging
     )
     {
-        SelectTags? useTheseSelectTags = (selects is null && HasAliasedColumns(SupportedTypes)) ? GetAllSelectTags() : selects;
+        SelectTags? useTheseSelectTags = ResolveSelectTags(selects, from);
 
         if (paging is not null )
         {
             // add the key to orderby when using an offset next, this is to overcome a limitation in SQL Server
             // that has unexpected behavior if the order by values are not unique
             orderBy ??= NewOrderBys();
+
             IEnumerable<OrderBy> orderByKeyItems =
             [
+                //TODO: Rather than constantly calling this same logic to qualify a column using the constructor, create a helper function call Qualify in Column and ColumnTag, so the logic is reusable.
                 .. KeyColumnInfo
-                    .Select(key => NewOrderByKey(key.PropertyName, SortDirectionEnum.Ascending))
-                    .Where(item => orderBy.Contains(item) == false)
+                .Select(key => from?.FromFragment is TableTag tableTag && tableTag == key.ColumnTag.TableTag
+                    ? new OrderBy(new Column(new ColumnTag(key.ColumnTag, from.TableAlias, null)), SortDirectionEnum.Ascending)
+                    : NewOrderByKey(key.PropertyName, SortDirectionEnum.Ascending))
+                .Where(item => orderBy.Contains(item) == false)
             ];
+
             orderBy = orderBy.Concat(orderByKeyItems);
         }
         return SelectGenerator.GenerateAsFragments(Dialect, distinct, useTheseSelectTags, from, joins, where, groupBys, having, orderBy, paging);
     }
+
+    private static SelectTags? ResolveSelectTags(SelectTags? selects, From? from) =>
+        selects is null && from is not null && from.SelectTags.Any(selectTag => selectTag.ColumnAlias is not null)
+            ? from.SelectTags
+            : selects;
 
     /// <summary>
     /// Generates a SQL <c>SELECT *</c> statement that returns rows matching the key

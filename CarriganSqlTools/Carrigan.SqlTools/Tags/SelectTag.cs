@@ -135,8 +135,13 @@ public class SelectTag : IEquatable<SelectTag>, IEqualityOperators<SelectTag, Se
     //Note: This method projects a ColumnTag to reference when selecting from the table that results from the parent SelectTags class.
     //Therefore do not put the sql expression into this select, because in the final render, the select tag from this method references
     //the original select tag (this) object.
-    internal SelectTag SelectThis(TableAlias? tableAlias = null) =>
+    internal SelectTag SelectReference(TableAlias? tableAlias = null) =>
         new(ToColumn(tableAlias));
+
+    internal SelectTag QualifyColumn(TableTag tableTag, TableAlias tableAlias) =>
+        SqlExpression is Column column && column.ColumnTag.TableTag == tableTag
+            ? new(new Column(new ColumnTag(column.ColumnTag, tableAlias, null)), ColumnAlias)
+            : this;
 
     /// <summary>
     /// Indicates whether this select item is valid in an aggregate SELECT list for the supplied <c>GROUP BY</c> clause.

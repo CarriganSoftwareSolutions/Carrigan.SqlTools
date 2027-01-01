@@ -27,10 +27,13 @@ public abstract partial class SqlGeneratorBase<T>
         Predicates? having,
         OrderBys? orderBy,
         PagingBase? paging
-    ) =>
-        new
+    )
+    {
+        SelectTags? effectiveSelects = ResolveSelectTags(selects, from);
+        return new
         (
-            selects.IsNotNullOrEmpty() ? selects : from?.SelectTags ?? new SelectTags(),
-            BaseSelectFragments(distinct, selects, from, joins, where, groupBys, having, orderBy, paging)
+            effectiveSelects.IsNotNullOrEmpty() ? effectiveSelects : from?.SelectReferences ?? new SelectTags(),
+            BaseSelectFragments(distinct, effectiveSelects, from, joins, where, groupBys, having, orderBy, paging)
         );
+    }
 }

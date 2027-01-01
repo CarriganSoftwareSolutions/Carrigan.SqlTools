@@ -12,7 +12,7 @@ public class SelectTagsFromTableAliasTests
     {
         SelectTags selectTags = NewSelectTags();
 
-        SelectTags actual = selectTags.ResultReferences(null);
+        SelectTags actual = selectTags.SelectReferences(null);
 
         Assert.Same(selectTags, actual);
     }
@@ -23,7 +23,7 @@ public class SelectTagsFromTableAliasTests
         SelectTags selectTags = NewSelectTags("ProjectedName");
         TableAlias tableAlias = new("DerivedTable");
 
-        SelectTags actual = selectTags.ResultReferences(tableAlias);
+        SelectTags actual = selectTags.SelectReferences(tableAlias);
 
         SelectTag selectTag = Assert.Single(actual);
         Column column = Assert.IsType<Column>(selectTag.SqlExpression);
@@ -40,7 +40,7 @@ public class SelectTagsFromTableAliasTests
     {
         SelectTags selectTags = NewSelectTags();
 
-        SelectTag actual = Assert.Single(selectTags.ResultReferences(new TableAlias("DerivedTable")));
+        SelectTag actual = Assert.Single(selectTags.SelectReferences(new TableAlias("DerivedTable")));
 
         Column column = Assert.IsType<Column>(actual.SqlExpression);
         Assert.Equal("SourceColumn", column.ColumnTag.ColumnName.ToString());
@@ -54,7 +54,7 @@ public class SelectTagsFromTableAliasTests
         Column secondColumn = new(new ColumnTag(new TableTag(null, "Source"), new ColumnName("Second")));
         SelectTags original = new(new SelectTag(firstColumn, "Renamed"), new SelectTag(secondColumn, "Other"));
 
-        SelectTags projected = original.ResultReferences(new TableAlias("Derived"));
+        SelectTags projected = original.SelectReferences(new TableAlias("Derived"));
 
         Assert.Equal(["Derived.Renamed", "Derived.Other"], projected.Select(static tag => tag.ToString()));
         Assert.Equal(["Source.First AS Renamed", "Source.Second AS Other"], original.Select(static tag => tag.ToString()));
@@ -66,7 +66,7 @@ public class SelectTagsFromTableAliasTests
         SelectTag expression = new(new Parameter(1, "Value"), "Computed");
         SelectTags original = new(expression);
 
-        SelectTag projected = Assert.Single(original.ResultReferences(new TableAlias("Derived")));
+        SelectTag projected = Assert.Single(original.SelectReferences(new TableAlias("Derived")));
 
         Column column = Assert.IsType<Column>(projected.SqlExpression);
         Assert.Equal("Derived.Computed", column.ColumnTag.ToString());

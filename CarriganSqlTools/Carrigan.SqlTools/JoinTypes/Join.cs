@@ -56,6 +56,8 @@ public class Join : ITableExpression
     /// thereafter.</remarks>
     private readonly Subquery? Subquery;
 
+    internal SelectTags? DerivedSelectTags => Subquery?.SelectTags;
+
     /// <summary>
     /// Gets the <see cref="Tags.TableTag"/> associated with the right-hand (joined) table
     /// </summary>
@@ -160,7 +162,7 @@ public class Join : ITableExpression
         JoinType = joinType;
         Predicates = predicates;
         TableAlias = joinAsTableAlias;
-        SelectTags = Subquery.SelectTags.ResultReferences(joinAsTableAlias);
+        SelectTags = Subquery.SelectTags.SelectReferences(joinAsTableAlias);
     }
     #endregion
 
@@ -195,7 +197,7 @@ public class Join : ITableExpression
         JoinType = joinType;
         Predicates = predicates;
         TableAlias = joinAsTableAlias;
-        SelectTags = selectTags.ResultReferences(joinAsTableAlias);
+        SelectTags = selectTags.QualifyColumns(tableTag, joinAsTableAlias);
     }
     #endregion
 

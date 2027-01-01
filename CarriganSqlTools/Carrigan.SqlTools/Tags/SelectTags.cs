@@ -36,10 +36,15 @@ public class SelectTags : ISqlFragment, IEnumerable<SelectTag>
     /// This instance when it <see cref="TableAlias"/> is <see langword="null"/>; otherwise, a new collection
     /// containing non-aliased select tags whose column expressions reference the result column names through the table alias.
     /// </returns>
-    internal SelectTags ResultReferences(TableAlias? tableAlias = null) =>
+    internal SelectTags SelectReferences(TableAlias? tableAlias = null) =>
         tableAlias is null
             ? this
-            : new(_selectTags.Select(selectTag => selectTag.SelectThis(tableAlias)));
+            : new(_selectTags.Select(selectTag => selectTag.SelectReference(tableAlias)));
+
+    internal SelectTags QualifyColumns(TableTag tableTag, TableAlias? tableAlias) =>
+        tableAlias is null
+            ? this
+            : new(_selectTags.Select(selectTag => selectTag.QualifyColumn(tableTag, tableAlias)));
 
     /// <summary>
     /// Indicates whether this instance contains any select tags.
