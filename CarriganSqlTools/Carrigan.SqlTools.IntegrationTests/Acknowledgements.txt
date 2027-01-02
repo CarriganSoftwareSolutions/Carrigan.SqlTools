@@ -35,6 +35,14 @@ limited to:
     https://github.com/jbogard/Respawn/blob/main/
     https://github.com/jbogard/Respawn/blob/master/LICENSE
 
+- System.Text.Json
+    © .NET Foundation and Contributors
+    Licensed under the MIT License
+    https://www.nuget.org/packages/System.Text.Json
+    https://github.com/dotnet/runtime
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 Unless otherwise expressly stated in a given package or distribution, references
 to third-party dependencies in this repository generally refer to dependencies
 that are restored, resolved, or loaded separately through normal package or

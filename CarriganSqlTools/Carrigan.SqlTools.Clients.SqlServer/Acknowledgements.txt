@@ -36,6 +36,14 @@ and upstream project repositories.
     https://github.com/dotnet/runtime/blob/main/LICENSE.TXT  
     https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
 
+- Microsoft.Bcl.Cryptography
+    © .NET Foundation and Contributors
+    Licensed under the MIT License
+    https://www.nuget.org/packages/Microsoft.Bcl.Cryptography
+    https://github.com/dotnet/runtime
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 SQL Server is a trademark of Microsoft Corporation. This project is not affiliated with or endorsed by Microsoft.
 
 Unless otherwise expressly stated in a given package or distribution, references

@@ -1,9 +1,12 @@
-﻿<a id="carrigan.sqltools.analyzers.sqlserver"></a>
+<a id="carrigan.sqltools.analyzers.sqlserver"></a>
 
 # Carrigan.SqlTools.Analyzers.SqlServer
 
 **Custom Analyzers**
-*Status: 0.1.0
+
+*Status: 0.1.0*
+
+This Roslyn analyzer targets `netstandard2.0` for compiler-host compatibility.
 
 ---
 

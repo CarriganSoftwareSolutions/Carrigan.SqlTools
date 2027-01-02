@@ -33,9 +33,12 @@ Those packages should bring this package in automatically as a dependency.
 
 ## .NET compatibility and support
 
-**Target frameworks:** `net9.0`, `net10.0`, and `net11.0`.
+**Target frameworks:** `net10.0` and `net11.0`.
 
-**Microsoft ended support for .NET 9 on November 10, 2026.** We continue to provide .NET 9 binaries for compatibility with existing applications. However, Carrigan Software Solutions LLC officially supports only .NET versions currently supported by Microsoft. Binaries targeting unsupported .NET versions are provided **as-is and without official support**; framework-specific testing, bug fixes, security updates, and technical support are not guaranteed. Framework targets may be removed in future releases. For production use, upgrade to a supported .NET version.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 
