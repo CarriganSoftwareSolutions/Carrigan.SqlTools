@@ -1,4 +1,5 @@
-﻿# Carrigan.SqlTools  
+# Carrigan.SqlTools
+
 <!--Ignore Spelling: executenonqueryasync executescalarasync executereaderasynct executenonquery executescalar executereadert adonet sqlquery exampleencryptor aesgcm idecrypters dotnet csharp nameof foreach readonly const gcm decryptor decrypters encryptor encrypters-->
 
 Carrigan.SqlTools is a .NET library that simplifies SQL generation for **Microsoft SQL Server**, while still giving you control when you need it.  
@@ -8,7 +9,6 @@ It automatically generates `SELECT`, `INSERT`, `UPDATE`, and `DELETE` statements
 A companion library, **Carrigan.SqlTools.SqlServer**, extends functionality by wrapping ADO.NET to execute generated queries, map rows to objects, and handle decryption of encrypted properties.
 
  The transient dependency **Carrigan.Core** provides interfaces and property attributes to integrate your custom property-level encryption, and other miscellaneous "helper" dependencies.
- 
 
 This package includes Roslyn analyzers bundled with the package to assist with safe usage patterns.
 
@@ -21,6 +21,7 @@ Use caution with schema, migration, and data-modifying operations. The authors a
 ---
 
 ## Table of Contents
+
 - [Framework Compatibility and Support](#framework-compatibility-and-support)
 - [Features](#features)
 - [Installation](#installation)
@@ -40,7 +41,7 @@ Use caution with schema, migration, and data-modifying operations. The authors a
   - [Select Count With Where](#select-count-with-where)
   - [Update with Joins and Where](#update-with-joins-and-where)
 - [Attribute Examples](#attribute-examples)
-  - [Table, Column and Key](#table-and-column)
+  - [Table, Column and Key](#table-column-and-key)
   - [Identifier and Primary Key](#identifier-and-primary-key)
   - [Procedure and Parameter](#procedure-and-parameter)
 - [Running Queries (Async & Non-Async)](#running-queries-async--non-async)
@@ -53,20 +54,21 @@ Use caution with schema, migration, and data-modifying operations. The authors a
   - [Allowed Override Types With Warnings](#allowed-override-types-with-warnings)
 - [ExampleEncryptor (AesGcm-based) and IDecrypters](#exampleencryptor-aesgcm-based-and-idecrypters)
 - [License](#license)
+- [Disclaimers](#disclaimers)
 
 ---
 
 ## Framework Compatibility and Support
 
-These libraries provide binaries for .NET 9, .NET 10, and .NET 11. **Official support is limited to .NET versions that Microsoft currently supports.**
+These libraries target .NET 10 and .NET 11. Official support is limited to .NET
+versions that Microsoft currently supports.
 
-Microsoft ended support for .NET 9 on November 10, 2026. We continue to provide `net9.0` binaries for compatibility with existing applications, but binaries targeting unsupported .NET versions are provided **as-is and without official support**. Framework-specific testing, bug fixes, security updates, and technical support are not guaranteed for those targets.
-
-Support for obsolete targets may be discontinued in a future release. We recommend using a Microsoft-supported .NET version for new projects and production applications.
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 
-## Features  
+## Features
 
 - **Automatic CRUD generation**  
   Build `SELECT`, `INSERT`, `UPDATE`, and `DELETE` queries with reflection.
@@ -90,7 +92,7 @@ Support for obsolete targets may be discontinued in a future release. We recomme
 
 ---
 
-## Installation  
+## Installation
 
 Carrigan.SqlTools is available as a NuGet package:
 
@@ -111,7 +113,6 @@ dotnet add package Carrigan.SqlTools.SqlServer
 ## Getting Started Examples
 
 We use `SqlGenerator<T>` to produce a **`SqlQuery`** (with `QueryText`, `CommandType`, and `Parameters`). 
- 
 
 All examples use the following `using` statements to keep code clean in the examples.
 
@@ -147,7 +148,6 @@ public SqlGenerator<Customer> customerGenerator = new();
 
 [Table of Contents](#table-of-contents)
 
-
 ### Select All Rows
 
 ```csharp
@@ -157,9 +157,10 @@ SqlQuery query = customerGenerator.SelectAll();
 
 [Table of Contents](#table-of-contents)
 
-
 ### Select by Id
+
 Key attribute required, and composite keys are supported by specifying multiple Keys.
+
 ```csharp
 Customer entity = new() { Id = 42 };
 SqlQuery query = customerGenerator.SelectById(entity);
@@ -169,7 +170,6 @@ SqlQuery query = customerGenerator.SelectById(entity);
 ```
 
 [Table of Contents](#table-of-contents)
-
 
 ### Insert
 
@@ -189,9 +189,10 @@ SqlQuery query = customerGenerator.Insert(null, null, entity);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Insert with Auto Id
+
 Key attribute required, and Id columns must have a default value.
+
 ```csharp
 Customer entity = new() 
 { 
@@ -211,9 +212,10 @@ SqlQuery query = customerGenerator.InsertAutoId(entity);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Update by Id
+
 Key attribute required, and composite keys are supported by specifying multiple Keys.
+
 ```csharp
 Customer entity = new() 
 { 
@@ -231,11 +233,12 @@ SqlQuery query = customerGenerator.UpdateById(entity);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Update by Id (selected columns)
+
 Key attribute required, and composite keys are supported by specifying multiple Keys. 
 
 `ColumnCollection<T>` validates the names of the properties, and throws an error if the property isn't valid
+
 ```csharp
 ColumnCollection<Customer> columns = new(nameof(Customer.Email));
 Customer entity = new() { Id = 42, Name = "Hank", Email = "Hank@example.gov" };
@@ -245,9 +248,10 @@ SqlQuery query = customerGenerator.UpdateById(entity, columns);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Delete
+
 Key attribute required, and composite keys are supported by specifying multiple Keys.
+
 ```csharp
 Customer entity = new() { Id = 42 };
 SqlQuery query = customerGenerator.Delete(entity);
@@ -256,9 +260,10 @@ SqlQuery query = customerGenerator.Delete(entity);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Delete by Id (multiple keys)
+
 Key attribute required, and composite keys are supported by specifying multiple Keys.
+
 ```csharp
 Customer[] entities = [new() { Id = 1 }, new() { Id = 2 }];
 SqlQuery query = customerGenerator.DeleteById(entities);
@@ -308,9 +313,11 @@ public SqlGenerator<Customer> customerGenerator = new();
 ```
 
 ### Select with Joins and Order By
+
 `ColumnEqualsColumn<LeftT, RightT>`, Order validates the names of the properties, and throws an error if the property isn't valid
 
 `OrderByItem<Order>` validates the names of the properties, and throws an error if the property isn't valid
+
 ```csharp
 ColumnEqualsColumn<Customer, Order> predicate = new(nameof(Customer.Id), nameof(Order.CustomerId));
 Joins<Customer> join = Joins<Customer>.InnerJoin<Order>(predicate);
@@ -328,11 +335,12 @@ SqlQuery query = customerGenerator.Select(null, join, null, orderByOrderDate, nu
 
 [Table of Contents](#table-of-contents)
 
-
 ### Select with Two Part Order By
+
 `ColumnEqualsColumn<LeftT, RightT>`, Order validates the names of the properties, and throws an error if the property isn't valid
 
 `OrderByItem<Order>` validates the names of the properties, and throws an error if the property isn't valid
+
 ```csharp
 ColumnEqualsColumn<Customer, Order> predicate = new(nameof(Customer.Id), nameof(Order.CustomerId));
 
@@ -353,11 +361,12 @@ SqlQuery query = customerGenerator.Select(null, join, null, orderBy, null);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Delete with Join and Where
+
 `ColumnEqualsColumn<LeftT, RightT>` validates the names of the properties, and throws an error if the property isn't valid
 
 `ColumnValues<T>` validates the names of the properties, and throws an error if the property isn't valid
+
 ```csharp
 ColumnEqualsColumn<Customer, Order> predicate = new(nameof(Customer.Id), nameof(Order.CustomerId));
 
@@ -375,7 +384,6 @@ SqlQuery query = orderGenerator.Delete(join, customerEmail);
 ```
 
 [Table of Contents](#table-of-contents)
-
 
 ### Select Count With Where
 
@@ -395,8 +403,8 @@ SqlQuery query = orderGenerator.SelectCount(null, null, greaterThan);
 
 [Table of Contents](#table-of-contents)
 
-
 ### Update with Joins and Where
+
 `ColumnCollection<T>` validates the names of the properties, and throws an error if the property isn't valid
 
 `ColumnEqualsColumn<LeftT, RightT>` validates the names of the properties, and throws an error if the property isn't valid
@@ -426,7 +434,6 @@ SqlQuery query = orderGenerator.Update(entity, columnCollection, join, customerE
 
 [Table of Contents](#table-of-contents)
 
-
 ---
 
 ## Attribute Examples
@@ -448,6 +455,7 @@ private static readonly SqlGenerator<PhoneModel> phoneGenerator = new();
 private static readonly SqlGenerator<EmailModel> emailGenerator = new();
 private static readonly SqlGenerator<ProcedureExec> procedureExecGenerator = new();
 ```
+
 ### Table, Column and Key
 
 ```csharp
@@ -543,7 +551,6 @@ using Microsoft.Data.SqlClient;
 
 ### Async: `ExecuteNonQueryAsync` / `ExecuteScalarAsync` / `ExecuteReaderAsync<T>`
 
-
 ```csharp
 // Build a query (example: SelectAll)
 SqlQuery query = customerGenerator.SelectAll();
@@ -566,10 +573,10 @@ int affected =
 object result =
     await CommandsAsync.ExecuteScalarAsync(query, transaction, connection);
 ```
+
 [Example Encryptor (AesGcm-based) and IDecrypters](#exampleencryptor-aesgcm-based-and-idecrypters)
 
 [Table of Contents](#table-of-contents)
-
 
 ### Non-Async: `ExecuteNonQuery` / `ExecuteScalar` / `ExecuteReader<T>`
 
@@ -591,7 +598,6 @@ IEnumerable<Customer> customers =
 ```
 
 [Table of Contents](#table-of-contents)
-
 
 ---
 
@@ -633,8 +639,8 @@ connection.Close();
 
 [Table of Contents](#table-of-contents)
 
-
 ---
+
 ## Data Type Mappings
 
 ### Default Parameter Return Types
@@ -664,6 +670,7 @@ connection.Close();
 [Table of Contents](#table-of-contents)
 
 ### Allowed Override Types
+
 | C# CLR Type     | Allowed SqlTypeAttribute-derived attributes | SqlDbTypes allowed by those attributes |
 |-----------------|---------------------------------------------------------------------|---------------------------------------------|
 | byte[]          | SqlBinaryAttribute<br>SqlVarBinaryMaxAttribute                       | SqlDbType.Binary<br>SqlDbType.VarBinary      |
@@ -676,10 +683,10 @@ connection.Close();
 | double          | SqlFloatAttribute                                                    | SqlDbType.Float                              |
 | decimal         | SqlDecimalAttribute                                                  | SqlDbType.Decimal                            |
 
-
 [Table of Contents](#table-of-contents)
 
 ### Allowed Override Types With Warnings
+
 | C# CLR Type     | Allowed SqlTypeAttribute-derived attributes | SqlDbTypes allowed by those attributes |
 |-----------------|-----------------------------------------------------------|---------------------------------------------|
 | byte[]          | SqlImageAttribute | SqlDbType.Image |
@@ -815,7 +822,6 @@ public sealed class MyDecrypters : IDecrypters
 
 [Table of Contents](#table-of-contents)
 
-
 ---
 
 ## License
@@ -823,14 +829,13 @@ public sealed class MyDecrypters : IDecrypters
 Carrigan.SqlTools  
 Copyright © 2025 Carrigan Software Solutions LLC
 
-Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+Licensed under the Apache License, Version 2.0: <http://www.apache.org/licenses/LICENSE-2.0>
 
 [Table of Contents](#table-of-contents)
 
 ---
 
 ## Disclaimers
-
 
 SQL Server is a trademark of Microsoft Corporation. This project is not affiliated with or endorsed by Microsoft.
 
