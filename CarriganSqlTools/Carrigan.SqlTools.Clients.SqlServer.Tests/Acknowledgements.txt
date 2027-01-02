@@ -29,6 +29,14 @@ limited to:
     Licensed under the Apache License, Version 2.0  
     https://github.com/xunit/xunit/blob/main/LICENSE
 
+- Microsoft.Bcl.Cryptography
+    © .NET Foundation and Contributors
+    Licensed under the MIT License
+    https://www.nuget.org/packages/Microsoft.Bcl.Cryptography
+    https://github.com/dotnet/runtime
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 Unless otherwise expressly stated in a given package or distribution, references
 to third-party dependencies in this repository generally refer to dependencies
 that are restored, resolved, or loaded separately through normal package or

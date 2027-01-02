@@ -8,9 +8,12 @@ This package provides the PostgreSQL-specific client layer for Carrigan.SqlTools
 
 ## .NET compatibility and support
 
-**Target frameworks:** `net10.0` and `net11.0`. This PostgreSQL package requires **.NET 10 or later** and does not provide .NET 9 binaries.
+**Target frameworks:** `net10.0` and `net11.0`.
 
-Carrigan Software Solutions LLC officially supports only .NET versions currently supported by Microsoft. Microsoft ended support for .NET 9 on November 10, 2026. Any binaries targeting obsolete .NET versions that remain available in other Carrigan packages are provided **as-is and without official support**; framework-specific testing, bug fixes, security updates, and technical support are not guaranteed. Framework targets may change in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 

@@ -1,6 +1,7 @@
 ﻿<a id="carrigan.sqltools"></a>
 
 # Carrigan.SqlTools
+
 <!--Ignore Spelling: encryptors-->
 
 Carrigan.SqlTools contains the shared SQL modeling, reflection, predicate, join, grouping, paging, and query-building abstractions used by the Carrigan.SqlTools dialect generator and client packages.
@@ -17,9 +18,12 @@ Use caution with schema, migration, and data-modifying operations. The authors a
 
 ## .NET compatibility and support
 
-**Target frameworks:** `net9.0`, `net10.0`, and `net11.0`.
+**Target frameworks:** `net10.0` and `net11.0`.
 
-**Microsoft ended support for .NET 9 on November 10, 2026.** We continue to provide .NET 9 binaries for compatibility with existing applications. However, Carrigan Software Solutions LLC officially supports only .NET versions currently supported by Microsoft. Binaries targeting unsupported .NET versions are provided **as-is and without official support**; framework-specific testing, bug fixes, security updates, and technical support are not guaranteed. Framework targets may be removed in future releases. For production use, upgrade to a supported .NET version.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 
@@ -83,6 +87,6 @@ Dialect-specific behavior, such as identifier quoting, parameter rendering, data
 ## License
 
 Carrigan.SqlTools  
-Copyright © 2025-2026 Carrigan Software Solutions LLC
+Copyright © 2025-2027 Carrigan Software Solutions LLC
 
 Licensed under the Apache License, Version 2.0.

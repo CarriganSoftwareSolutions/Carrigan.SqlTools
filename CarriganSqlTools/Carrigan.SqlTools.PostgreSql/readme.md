@@ -19,6 +19,7 @@ Use caution with schema, migration, and data-modifying operations. The authors a
 ---
 
 ## Table of Contents
+
 - [.NET compatibility and support](#net-compatibility-and-support)
 - [Features](#features)
 - [Installation](#installation)
@@ -67,9 +68,12 @@ Use caution with schema, migration, and data-modifying operations. The authors a
 
 ## .NET compatibility and support
 
-**Target frameworks:** `net10.0` and `net11.0`. This PostgreSQL package requires **.NET 10 or later** and does not provide .NET 9 binaries.
+**Target frameworks:** `net10.0` and `net11.0`.
 
-Carrigan Software Solutions LLC officially supports only .NET versions currently supported by Microsoft. Microsoft ended support for .NET 9 on November 10, 2026. Any binaries targeting obsolete .NET versions that remain available in other Carrigan packages are provided **as-is and without official support**; framework-specific testing, bug fixes, security updates, and technical support are not guaranteed. Framework targets may change in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 
@@ -586,6 +590,7 @@ SqlQuery query = selectBuilder.AsSqlQuery();
 ## Arithmetic Examples
 
 ### Add Examples
+
 ```csharp
 SelectBuilder<Grades> selectBuilder = new()
 {
@@ -612,6 +617,7 @@ SqlQuery sqlQuery = selectBuilder.AsSqlQuery();
 ---
 
 ### Divide Examples
+
 ```csharp
 
 SelectBuilder<Grades> selectBuilder = new()
@@ -640,6 +646,7 @@ SqlQuery sqlQuery = selectBuilder.AsSqlQuery();
 ---
 
 ### Minus Examples
+
 ```csharp
 
 SelectBuilder<Grades> selectBuilder = new()
@@ -668,6 +675,7 @@ SqlQuery sqlQuery = selectBuilder.AsSqlQuery();
 ---
 
 ### Mod Examples
+
 ```csharp
 
 SelectBuilder<Grades> selectBuilder = new()
@@ -696,6 +704,7 @@ SqlQuery sqlQuery = selectBuilder.AsSqlQuery();
 ---
 
 ### Multiply Examples
+
 ```csharp
 
 SelectBuilder<Grades> selectBuilder = new()
@@ -724,6 +733,7 @@ SqlQuery sqlQuery = selectBuilder.AsSqlQuery();
 ---
 
 ### Negate Examples
+
 ```csharp
 
 SelectBuilder<Grades> selectBuilder = new()
@@ -747,7 +757,6 @@ SelectBuilder<Grades> selectBuilder = new()
 [Table of Contents](#table-of-contents)
 
 ---
-
 
 ## Attribute Examples
 
@@ -1186,7 +1195,7 @@ Plug `MyDecrypters` into `ExecuteReaderAsync<T>` or `ExecuteReader<T>` to transp
 ## License
 
 Carrigan.SqlTools.PostgreSql
-Copyright © 2025-2026 Carrigan Software Solutions LLC
+Copyright © 2025-2027 Carrigan Software Solutions LLC
 
 Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
 
