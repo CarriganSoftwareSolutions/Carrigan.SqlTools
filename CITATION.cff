@@ -6,7 +6,7 @@ authors:
   - family-names: "Carrigan"
     given-names: "Jonathan"
     alias: "Carrigan Software Solutions LLC"
-version: "0.10.2"
+version: "0.10.3-alpha"
 date-released: "2027-01-01"
 repository-code: "https://github.com/CarriganSoftwareSolutions/Carrigan.SqlTools"
 url: "https://github.com/CarriganSoftwareSolutions/Carrigan.SqlTools"
