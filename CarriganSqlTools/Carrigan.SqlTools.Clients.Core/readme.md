@@ -10,9 +10,12 @@ Most users should install one of the database-specific client packages instead o
 
 ## Framework Compatibility and Support
 
-This package targets **.NET 9**, **.NET 10**, and **.NET 11**. The .NET 9 binary remains available for compatibility, but is **not officially supported**.
+**Target frameworks:** `net10.0` and `net11.0`.
 
-Microsoft ended support for **.NET 9** on **November 10, 2026**. Carrigan Software Solutions LLC officially supports only .NET versions currently supported by Microsoft. Binaries for unsupported frameworks, where provided, are offered **as-is** for compatibility with existing applications. Framework-specific testing, fixes, security updates, and technical support for unsupported targets are **not guaranteed**. Obsolete targets may be removed in future releases; upgrading to a supported .NET version is recommended.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ## Intended usage
 
