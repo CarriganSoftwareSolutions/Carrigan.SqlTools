@@ -54,14 +54,18 @@ Use caution with schema, migration, and data-modifying operations. The authors a
   - [Arrays](#arrays)
 - [ExampleEncryptor (AesGcm-based) and IDecrypters](#exampleencryptor-aesgcm-based-and-idecrypters)
 - [License](#license)
+- [Disclaimers](#disclaimers)
 
 ---
 
 ## Framework Compatibility and Support
 
-This PostgreSQL convenience package targets `net10.0` and `net11.0` and requires **.NET 10 or later**. It does not provide a .NET 9 target, even though its standalone client dependency currently declares one.
+This package targets `net10.0` and `net11.0`.
 
-**Official support is limited to .NET versions currently supported by Microsoft.** Microsoft ended support for .NET 9 on November 10, 2026. Where `net9.0` binaries remain available, they are provided **as-is and without official support**. Framework-specific testing, bug fixes, security updates, and technical support are not guaranteed for obsolete frameworks. We recommend .NET 10 or .NET 11 for new applications. Support for obsolete targets may be removed in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 
@@ -929,9 +933,9 @@ Plug `MyDecrypters` into `ExecuteReaderAsync<T>` or `ExecuteReader<T>` to transp
 ## License
 
 Carrigan.SqlTools.PostgreSql
-Copyright © 2025 Carrigan Software Solutions LLC
+Copyright © 2025 - 2027 Carrigan Software Solutions LLC
 
-Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+Licensed under the Apache License, Version 2.0: <http://www.apache.org/licenses/LICENSE-2.0>
 
 [Table of Contents](#table-of-contents)
 

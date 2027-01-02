@@ -24,6 +24,12 @@ limited to:
     https://github.com/coverlet-coverage/coverlet/blob/master/LICENSE
     https://github.com/coverlet-coverage/coverlet/blob/master/THIRD-PARTY-NOTICES.txt
 
+- Microsoft.Bcl.Cryptography
+    © Microsoft Corporation  
+    Licensed under the MIT License  
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT  
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 - xUnit.v3  
     © James Newkirk, Brad Wilson, and xUnit contributors  
     Licensed under the Apache License, Version 2.0  

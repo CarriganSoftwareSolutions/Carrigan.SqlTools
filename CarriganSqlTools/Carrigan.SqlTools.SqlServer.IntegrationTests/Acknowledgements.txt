@@ -23,7 +23,13 @@ and upstream project repositories.
     https://github.com/coverlet-coverage/coverlet/tree/master
     https://github.com/coverlet-coverage/coverlet/blob/master/LICENSE
     https://github.com/coverlet-coverage/coverlet/blob/master/THIRD-PARTY-NOTICES.txt
-    
+
+- Microsoft.Bcl.Cryptography
+    © Microsoft Corporation  
+    Licensed under the MIT License  
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT  
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 - Microsoft.Data.SqlClient  
     © Microsoft Corporation  
     Licensed under the MIT License  
