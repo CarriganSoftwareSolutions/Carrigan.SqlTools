@@ -31,18 +31,20 @@ Each convenience package references the matching generator and client packages s
 
 | Package group | Target frameworks |
 |---|---|
-| Shared libraries (`Carrigan.SqlTools`, `Carrigan.SqlTools.Clients.Core`) | `net9.0`, `net10.0`, `net11.0` |
-| SQL Server generator, client, and convenience package | `net9.0`, `net10.0`, `net11.0` |
+| Shared libraries (`Carrigan.SqlTools`, `Carrigan.SqlTools.Clients.Core`) | `net10.0`, `net11.0` |
+| SQL Server generator, client, and convenience package | `net10.0`, `net11.0` |
 | PostgreSQL generator, client, and convenience package | `net10.0`, `net11.0` |
 
-The PostgreSQL generator, client, and convenience packages **require .NET 10 or later**. The shared SQLTools libraries and SQL Server packages still offer .NET 9 binaries for existing applications.
+All runtime packages require .NET 10 or later.
 
-**Official support is limited to .NET versions currently supported by Microsoft.** Microsoft ended support for .NET 9 on November 10, 2026. Where `net9.0` binaries remain available, they are provided **as-is and without official support**. Framework-specific testing, bug fixes, security updates, and technical support are not guaranteed for obsolete frameworks. We recommend .NET 10 or .NET 11 for new applications. Support for obsolete targets may be removed in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 The Roslyn analyzer projects separately target `netstandard2.0` for compiler-host compatibility.
 
 ---
-
 
 ## Features
 
@@ -172,7 +174,7 @@ Carrigan.SqlTools is not affiliated with or endorsed by Microsoft, the PostgreSQ
 ## License
 
 Carrigan.SqlTools  
-Copyright © 2025-2026 Carrigan Software Solutions LLC
+Copyright © 2025-2027 Carrigan Software Solutions LLC
 
 Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
 

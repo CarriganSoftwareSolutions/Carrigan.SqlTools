@@ -10,9 +10,12 @@ Most users should install one of the database-specific client packages instead o
 
 ## Framework Compatibility and Support
 
-This package targets `net9.0`, `net10.0`, and `net11.0`.
+This package targets `net10.0` and `net11.0`.
 
-**Official support is limited to .NET versions currently supported by Microsoft.** Microsoft ended support for .NET 9 on November 10, 2026. Where `net9.0` binaries remain available, they are provided **as-is and without official support**. Framework-specific testing, bug fixes, security updates, and technical support are not guaranteed for obsolete frameworks. We recommend .NET 10 or .NET 11 for new applications. Support for obsolete targets may be removed in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
 

@@ -18,6 +18,12 @@ limited to:
     https://github.com/dotnet/runtime/blob/main/LICENSE.TXT
     https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
 
+- Microsoft.Bcl.Cryptography
+    © Microsoft Corporation  
+    Licensed under the MIT License  
+    https://github.com/dotnet/runtime/blob/main/LICENSE.TXT  
+    https://github.com/dotnet/runtime/blob/main/THIRD-PARTY-NOTICES.TXT
+
 - coverlet.mtp  
     © Contributors  
     Licensed under the MIT License  

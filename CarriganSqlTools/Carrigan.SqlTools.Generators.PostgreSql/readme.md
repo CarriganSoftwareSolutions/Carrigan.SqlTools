@@ -62,12 +62,14 @@ Use caution with schema, migration, and data-modifying operations. The authors a
 
 ## Framework Compatibility and Support
 
-This PostgreSQL package targets `net10.0` and `net11.0`. **It does not provide .NET 9 binaries**; this package requires .NET 10 or later.
+This package targets `net10.0` and `net11.0`.
 
-**Official support is limited to .NET versions currently supported by Microsoft.** Microsoft ended support for .NET 9 on November 10, 2026. Where `net9.0` binaries remain available, they are provided **as-is and without official support**. Framework-specific testing, bug fixes, security updates, and technical support are not guaranteed for obsolete frameworks. We recommend .NET 10 or .NET 11 for new applications. Support for obsolete targets may be removed in future releases.
+Official support is limited to .NET versions that Microsoft currently supports.
+
+Target frameworks may be removed in future releases when Microsoft ends support.
+We strongly recommend upgrading applications to a supported .NET version.
 
 ---
-
 
 ## Features
 
@@ -533,8 +535,6 @@ SqlQuery query = selectBuilder.AsSqlQuery();
 
 [Table of Contents](#table-of-contents)
 
-
-
 ---
 
 ## Attribute Examples
@@ -974,7 +974,7 @@ Plug `MyDecrypters` into `ExecuteReaderAsync<T>` or `ExecuteReader<T>` to transp
 ## License
 
 Carrigan.SqlTools.Generators.PostgreSql
-Copyright © 2025-2026 Carrigan Software Solutions LLC
+Copyright © 2025-2027 Carrigan Software Solutions LLC
 
 Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
 
